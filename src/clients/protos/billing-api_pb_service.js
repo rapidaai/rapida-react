@@ -19,6 +19,15 @@ BillingService.GetAllPlans = {
   responseType: billing_api_pb.GetAllPlansResponse
 };
 
+BillingService.GetAllAddons = {
+  methodName: "GetAllAddons",
+  service: BillingService,
+  requestStream: false,
+  responseStream: false,
+  requestType: billing_api_pb.GetAllAddonsRequest,
+  responseType: billing_api_pb.GetAllAddonsResponse
+};
+
 BillingService.GetSubscription = {
   methodName: "GetSubscription",
   service: BillingService,
@@ -28,13 +37,40 @@ BillingService.GetSubscription = {
   responseType: billing_api_pb.GetSubscriptionResponse
 };
 
-BillingService.UpdateSubscription = {
-  methodName: "UpdateSubscription",
+BillingService.GetBillingOverview = {
+  methodName: "GetBillingOverview",
   service: BillingService,
   requestStream: false,
   responseStream: false,
-  requestType: billing_api_pb.UpdateSubscriptionRequest,
-  responseType: billing_api_pb.UpdateSubscriptionResponse
+  requestType: billing_api_pb.GetBillingOverviewRequest,
+  responseType: billing_api_pb.GetBillingOverviewResponse
+};
+
+BillingService.ListInvoices = {
+  methodName: "ListInvoices",
+  service: BillingService,
+  requestStream: false,
+  responseStream: false,
+  requestType: billing_api_pb.ListInvoicesRequest,
+  responseType: billing_api_pb.ListInvoicesResponse
+};
+
+BillingService.CreateCheckoutSession = {
+  methodName: "CreateCheckoutSession",
+  service: BillingService,
+  requestStream: false,
+  responseStream: false,
+  requestType: billing_api_pb.CreateCheckoutSessionRequest,
+  responseType: billing_api_pb.CreateCheckoutSessionResponse
+};
+
+BillingService.CreateBillingManagementSession = {
+  methodName: "CreateBillingManagementSession",
+  service: BillingService,
+  requestStream: false,
+  responseStream: false,
+  requestType: billing_api_pb.CreateBillingManagementSessionRequest,
+  responseType: billing_api_pb.CreateBillingManagementSessionResponse
 };
 
 exports.BillingService = BillingService;
@@ -49,6 +85,37 @@ BillingServiceClient.prototype.getAllPlans = function getAllPlans(requestMessage
     callback = arguments[1];
   }
   var client = grpc.unary(BillingService.GetAllPlans, {
+    request: requestMessage,
+    host: this.serviceHost,
+    metadata: metadata,
+    transport: this.options.transport,
+    debug: this.options.debug,
+    onEnd: function (response) {
+      if (callback) {
+        if (response.status !== grpc.Code.OK) {
+          var err = new Error(response.statusMessage);
+          err.code = response.status;
+          err.metadata = response.trailers;
+          callback(err, null);
+        } else {
+          callback(null, response.message);
+        }
+      }
+    }
+  });
+  return {
+    cancel: function () {
+      callback = null;
+      client.close();
+    }
+  };
+};
+
+BillingServiceClient.prototype.getAllAddons = function getAllAddons(requestMessage, metadata, callback) {
+  if (arguments.length === 2) {
+    callback = arguments[1];
+  }
+  var client = grpc.unary(BillingService.GetAllAddons, {
     request: requestMessage,
     host: this.serviceHost,
     metadata: metadata,
@@ -106,11 +173,104 @@ BillingServiceClient.prototype.getSubscription = function getSubscription(reques
   };
 };
 
-BillingServiceClient.prototype.updateSubscription = function updateSubscription(requestMessage, metadata, callback) {
+BillingServiceClient.prototype.getBillingOverview = function getBillingOverview(requestMessage, metadata, callback) {
   if (arguments.length === 2) {
     callback = arguments[1];
   }
-  var client = grpc.unary(BillingService.UpdateSubscription, {
+  var client = grpc.unary(BillingService.GetBillingOverview, {
+    request: requestMessage,
+    host: this.serviceHost,
+    metadata: metadata,
+    transport: this.options.transport,
+    debug: this.options.debug,
+    onEnd: function (response) {
+      if (callback) {
+        if (response.status !== grpc.Code.OK) {
+          var err = new Error(response.statusMessage);
+          err.code = response.status;
+          err.metadata = response.trailers;
+          callback(err, null);
+        } else {
+          callback(null, response.message);
+        }
+      }
+    }
+  });
+  return {
+    cancel: function () {
+      callback = null;
+      client.close();
+    }
+  };
+};
+
+BillingServiceClient.prototype.listInvoices = function listInvoices(requestMessage, metadata, callback) {
+  if (arguments.length === 2) {
+    callback = arguments[1];
+  }
+  var client = grpc.unary(BillingService.ListInvoices, {
+    request: requestMessage,
+    host: this.serviceHost,
+    metadata: metadata,
+    transport: this.options.transport,
+    debug: this.options.debug,
+    onEnd: function (response) {
+      if (callback) {
+        if (response.status !== grpc.Code.OK) {
+          var err = new Error(response.statusMessage);
+          err.code = response.status;
+          err.metadata = response.trailers;
+          callback(err, null);
+        } else {
+          callback(null, response.message);
+        }
+      }
+    }
+  });
+  return {
+    cancel: function () {
+      callback = null;
+      client.close();
+    }
+  };
+};
+
+BillingServiceClient.prototype.createCheckoutSession = function createCheckoutSession(requestMessage, metadata, callback) {
+  if (arguments.length === 2) {
+    callback = arguments[1];
+  }
+  var client = grpc.unary(BillingService.CreateCheckoutSession, {
+    request: requestMessage,
+    host: this.serviceHost,
+    metadata: metadata,
+    transport: this.options.transport,
+    debug: this.options.debug,
+    onEnd: function (response) {
+      if (callback) {
+        if (response.status !== grpc.Code.OK) {
+          var err = new Error(response.statusMessage);
+          err.code = response.status;
+          err.metadata = response.trailers;
+          callback(err, null);
+        } else {
+          callback(null, response.message);
+        }
+      }
+    }
+  });
+  return {
+    cancel: function () {
+      callback = null;
+      client.close();
+    }
+  };
+};
+
+BillingServiceClient.prototype.createBillingManagementSession = function createBillingManagementSession(requestMessage, metadata, callback) {
+  if (arguments.length === 2) {
+    callback = arguments[1];
+  }
+  var client = grpc.unary(BillingService.CreateBillingManagementSession, {
     request: requestMessage,
     host: this.serviceHost,
     metadata: metadata,
@@ -170,6 +330,15 @@ ProductUsageService.GetOrganizationUsages = {
   responseStream: false,
   requestType: billing_api_pb.GetOrganizationUsagesRequest,
   responseType: billing_api_pb.GetUsagesResponse
+};
+
+ProductUsageService.GetOrganizationUsageSummary = {
+  methodName: "GetOrganizationUsageSummary",
+  service: ProductUsageService,
+  requestStream: false,
+  responseStream: false,
+  requestType: billing_api_pb.GetOrganizationUsageSummaryRequest,
+  responseType: billing_api_pb.GetOrganizationUsageSummaryResponse
 };
 
 exports.ProductUsageService = ProductUsageService;
@@ -246,6 +415,37 @@ ProductUsageServiceClient.prototype.getOrganizationUsages = function getOrganiza
     callback = arguments[1];
   }
   var client = grpc.unary(ProductUsageService.GetOrganizationUsages, {
+    request: requestMessage,
+    host: this.serviceHost,
+    metadata: metadata,
+    transport: this.options.transport,
+    debug: this.options.debug,
+    onEnd: function (response) {
+      if (callback) {
+        if (response.status !== grpc.Code.OK) {
+          var err = new Error(response.statusMessage);
+          err.code = response.status;
+          err.metadata = response.trailers;
+          callback(err, null);
+        } else {
+          callback(null, response.message);
+        }
+      }
+    }
+  });
+  return {
+    cancel: function () {
+      callback = null;
+      client.close();
+    }
+  };
+};
+
+ProductUsageServiceClient.prototype.getOrganizationUsageSummary = function getOrganizationUsageSummary(requestMessage, metadata, callback) {
+  if (arguments.length === 2) {
+    callback = arguments[1];
+  }
+  var client = grpc.unary(ProductUsageService.GetOrganizationUsageSummary, {
     request: requestMessage,
     host: this.serviceHost,
     metadata: metadata,

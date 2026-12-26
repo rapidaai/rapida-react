@@ -655,6 +655,16 @@ export class CreateOrganizationRequest extends jspb.Message {
   getOrganizationcontact(): string;
   setOrganizationcontact(value: string): void;
 
+  hasOrganizationcontactname(): boolean;
+  clearOrganizationcontactname(): void;
+  getOrganizationcontactname(): string;
+  setOrganizationcontactname(value: string): void;
+
+  hasOrganizationcontactphone(): boolean;
+  clearOrganizationcontactphone(): void;
+  getOrganizationcontactphone(): string;
+  setOrganizationcontactphone(value: string): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): CreateOrganizationRequest.AsObject;
   static toObject(includeInstance: boolean, msg: CreateOrganizationRequest): CreateOrganizationRequest.AsObject;
@@ -671,6 +681,8 @@ export namespace CreateOrganizationRequest {
     organizationsize: string,
     organizationindustry: string,
     organizationcontact: string,
+    organizationcontactname: string,
+    organizationcontactphone: string,
   }
 }
 
@@ -693,6 +705,21 @@ export class UpdateOrganizationRequest extends jspb.Message {
   getOrganizationcontact(): string;
   setOrganizationcontact(value: string): void;
 
+  hasOrganizationsize(): boolean;
+  clearOrganizationsize(): void;
+  getOrganizationsize(): string;
+  setOrganizationsize(value: string): void;
+
+  hasOrganizationcontactname(): boolean;
+  clearOrganizationcontactname(): void;
+  getOrganizationcontactname(): string;
+  setOrganizationcontactname(value: string): void;
+
+  hasOrganizationcontactphone(): boolean;
+  clearOrganizationcontactphone(): void;
+  getOrganizationcontactphone(): string;
+  setOrganizationcontactphone(value: string): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): UpdateOrganizationRequest.AsObject;
   static toObject(includeInstance: boolean, msg: UpdateOrganizationRequest): UpdateOrganizationRequest.AsObject;
@@ -709,6 +736,9 @@ export namespace UpdateOrganizationRequest {
     organizationname: string,
     organizationindustry: string,
     organizationcontact: string,
+    organizationsize: string,
+    organizationcontactname: string,
+    organizationcontactphone: string,
   }
 }
 
@@ -830,47 +860,240 @@ export namespace UpdateOrganizationResponse {
   }
 }
 
-export class UpdateBillingInformationRequest extends jspb.Message {
-  getPaymentmethod(): string;
-  setPaymentmethod(value: string): void;
+export class ListOrganizationsRequest extends jspb.Message {
+  hasPaginate(): boolean;
+  clearPaginate(): void;
+  getPaginate(): common_pb.Paginate | undefined;
+  setPaginate(value?: common_pb.Paginate): void;
 
-  getBillinginterval(): UpdateBillingInformationRequest.BillingIntervalMap[keyof UpdateBillingInformationRequest.BillingIntervalMap];
-  setBillinginterval(value: UpdateBillingInformationRequest.BillingIntervalMap[keyof UpdateBillingInformationRequest.BillingIntervalMap]): void;
-
-  getTaxinformation(): string;
-  setTaxinformation(value: string): void;
-
-  getAddress(): string;
-  setAddress(value: string): void;
-
-  getEmail(): string;
-  setEmail(value: string): void;
+  clearCriteriasList(): void;
+  getCriteriasList(): Array<common_pb.Criteria>;
+  setCriteriasList(value: Array<common_pb.Criteria>): void;
+  addCriterias(value?: common_pb.Criteria, index?: number): common_pb.Criteria;
 
   serializeBinary(): Uint8Array;
-  toObject(includeInstance?: boolean): UpdateBillingInformationRequest.AsObject;
-  static toObject(includeInstance: boolean, msg: UpdateBillingInformationRequest): UpdateBillingInformationRequest.AsObject;
+  toObject(includeInstance?: boolean): ListOrganizationsRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: ListOrganizationsRequest): ListOrganizationsRequest.AsObject;
   static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
   static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
-  static serializeBinaryToWriter(message: UpdateBillingInformationRequest, writer: jspb.BinaryWriter): void;
-  static deserializeBinary(bytes: Uint8Array): UpdateBillingInformationRequest;
-  static deserializeBinaryFromReader(message: UpdateBillingInformationRequest, reader: jspb.BinaryReader): UpdateBillingInformationRequest;
+  static serializeBinaryToWriter(message: ListOrganizationsRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): ListOrganizationsRequest;
+  static deserializeBinaryFromReader(message: ListOrganizationsRequest, reader: jspb.BinaryReader): ListOrganizationsRequest;
 }
 
-export namespace UpdateBillingInformationRequest {
+export namespace ListOrganizationsRequest {
   export type AsObject = {
-    paymentmethod: string,
-    billinginterval: UpdateBillingInformationRequest.BillingIntervalMap[keyof UpdateBillingInformationRequest.BillingIntervalMap],
-    taxinformation: string,
-    address: string,
-    email: string,
+    paginate?: common_pb.Paginate.AsObject,
+    criteriasList: Array<common_pb.Criteria.AsObject>,
   }
+}
 
-  export interface BillingIntervalMap {
-    ANNUALLY: 0;
-    MONTHLY: 1;
+export class OrganizationSummary extends jspb.Message {
+  getId(): string;
+  setId(value: string): void;
+
+  getName(): string;
+  setName(value: string): void;
+
+  getSize(): string;
+  setSize(value: string): void;
+
+  getIndustry(): string;
+  setIndustry(value: string): void;
+
+  hasCreateddate(): boolean;
+  clearCreateddate(): void;
+  getCreateddate(): google_protobuf_timestamp_pb.Timestamp | undefined;
+  setCreateddate(value?: google_protobuf_timestamp_pb.Timestamp): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): OrganizationSummary.AsObject;
+  static toObject(includeInstance: boolean, msg: OrganizationSummary): OrganizationSummary.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: OrganizationSummary, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): OrganizationSummary;
+  static deserializeBinaryFromReader(message: OrganizationSummary, reader: jspb.BinaryReader): OrganizationSummary;
+}
+
+export namespace OrganizationSummary {
+  export type AsObject = {
+    id: string,
+    name: string,
+    size: string,
+    industry: string,
+    createddate?: google_protobuf_timestamp_pb.Timestamp.AsObject,
   }
+}
 
-  export const BillingInterval: BillingIntervalMap;
+export class ListOrganizationsResponse extends jspb.Message {
+  getCode(): number;
+  setCode(value: number): void;
+
+  getSuccess(): boolean;
+  setSuccess(value: boolean): void;
+
+  clearDataList(): void;
+  getDataList(): Array<OrganizationSummary>;
+  setDataList(value: Array<OrganizationSummary>): void;
+  addData(value?: OrganizationSummary, index?: number): OrganizationSummary;
+
+  hasError(): boolean;
+  clearError(): void;
+  getError(): common_pb.Error | undefined;
+  setError(value?: common_pb.Error): void;
+
+  hasPaginated(): boolean;
+  clearPaginated(): void;
+  getPaginated(): common_pb.Paginated | undefined;
+  setPaginated(value?: common_pb.Paginated): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): ListOrganizationsResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: ListOrganizationsResponse): ListOrganizationsResponse.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: ListOrganizationsResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): ListOrganizationsResponse;
+  static deserializeBinaryFromReader(message: ListOrganizationsResponse, reader: jspb.BinaryReader): ListOrganizationsResponse;
+}
+
+export namespace ListOrganizationsResponse {
+  export type AsObject = {
+    code: number,
+    success: boolean,
+    dataList: Array<OrganizationSummary.AsObject>,
+    error?: common_pb.Error.AsObject,
+    paginated?: common_pb.Paginated.AsObject,
+  }
+}
+
+export class ListOrganizationAuditEventsRequest extends jspb.Message {
+  hasPaginate(): boolean;
+  clearPaginate(): void;
+  getPaginate(): common_pb.Paginate | undefined;
+  setPaginate(value?: common_pb.Paginate): void;
+
+  clearCriteriasList(): void;
+  getCriteriasList(): Array<common_pb.Criteria>;
+  setCriteriasList(value: Array<common_pb.Criteria>): void;
+  addCriterias(value?: common_pb.Criteria, index?: number): common_pb.Criteria;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): ListOrganizationAuditEventsRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: ListOrganizationAuditEventsRequest): ListOrganizationAuditEventsRequest.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: ListOrganizationAuditEventsRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): ListOrganizationAuditEventsRequest;
+  static deserializeBinaryFromReader(message: ListOrganizationAuditEventsRequest, reader: jspb.BinaryReader): ListOrganizationAuditEventsRequest;
+}
+
+export namespace ListOrganizationAuditEventsRequest {
+  export type AsObject = {
+    paginate?: common_pb.Paginate.AsObject,
+    criteriasList: Array<common_pb.Criteria.AsObject>,
+  }
+}
+
+export class OrganizationAuditEvent extends jspb.Message {
+  getId(): string;
+  setId(value: string): void;
+
+  hasCreateddate(): boolean;
+  clearCreateddate(): void;
+  getCreateddate(): google_protobuf_timestamp_pb.Timestamp | undefined;
+  setCreateddate(value?: google_protobuf_timestamp_pb.Timestamp): void;
+
+  getActortype(): string;
+  setActortype(value: string): void;
+
+  getActorid(): string;
+  setActorid(value: string): void;
+
+  getActorname(): string;
+  setActorname(value: string): void;
+
+  getActoremail(): string;
+  setActoremail(value: string): void;
+
+  getAction(): string;
+  setAction(value: string): void;
+
+  getCategory(): string;
+  setCategory(value: string): void;
+
+  getOutcome(): string;
+  setOutcome(value: string): void;
+
+  getSummary(): string;
+  setSummary(value: string): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): OrganizationAuditEvent.AsObject;
+  static toObject(includeInstance: boolean, msg: OrganizationAuditEvent): OrganizationAuditEvent.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: OrganizationAuditEvent, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): OrganizationAuditEvent;
+  static deserializeBinaryFromReader(message: OrganizationAuditEvent, reader: jspb.BinaryReader): OrganizationAuditEvent;
+}
+
+export namespace OrganizationAuditEvent {
+  export type AsObject = {
+    id: string,
+    createddate?: google_protobuf_timestamp_pb.Timestamp.AsObject,
+    actortype: string,
+    actorid: string,
+    actorname: string,
+    actoremail: string,
+    action: string,
+    category: string,
+    outcome: string,
+    summary: string,
+  }
+}
+
+export class ListOrganizationAuditEventsResponse extends jspb.Message {
+  getCode(): number;
+  setCode(value: number): void;
+
+  getSuccess(): boolean;
+  setSuccess(value: boolean): void;
+
+  clearDataList(): void;
+  getDataList(): Array<OrganizationAuditEvent>;
+  setDataList(value: Array<OrganizationAuditEvent>): void;
+  addData(value?: OrganizationAuditEvent, index?: number): OrganizationAuditEvent;
+
+  hasError(): boolean;
+  clearError(): void;
+  getError(): common_pb.Error | undefined;
+  setError(value?: common_pb.Error): void;
+
+  hasPaginated(): boolean;
+  clearPaginated(): void;
+  getPaginated(): common_pb.Paginated | undefined;
+  setPaginated(value?: common_pb.Paginated): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): ListOrganizationAuditEventsResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: ListOrganizationAuditEventsResponse): ListOrganizationAuditEventsResponse.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: ListOrganizationAuditEventsResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): ListOrganizationAuditEventsResponse;
+  static deserializeBinaryFromReader(message: ListOrganizationAuditEventsResponse, reader: jspb.BinaryReader): ListOrganizationAuditEventsResponse;
+}
+
+export namespace ListOrganizationAuditEventsResponse {
+  export type AsObject = {
+    code: number,
+    success: boolean,
+    dataList: Array<OrganizationAuditEvent.AsObject>,
+    error?: common_pb.Error.AsObject,
+    paginated?: common_pb.Paginated.AsObject,
+  }
 }
 
 export class Project extends jspb.Message {

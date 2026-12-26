@@ -134,6 +134,8 @@ export {
   CreateOrganization,
   UpdateOrganization,
   GetOrganization,
+  ListOrganizations,
+  ListOrganizationAuditEvents,
   InviteUserToOrganization,
   UpdateUserOrganizationRole,
   DeleteUserFromOrganization,
@@ -251,9 +253,19 @@ export {
 } from "@/rapida/clients/project";
 export {
   GetAllPlans,
+  GetAllAddons,
   GetSubscription,
-  UpdateSubscription,
+  GetBillingOverview,
+  ListInvoices,
+  CreateCheckoutSession,
+  CreateBillingManagementSession,
 } from "@/rapida/clients/billing";
+export {
+  CreateProductUsage,
+  GetProductUsages,
+  GetOrganizationUsages,
+  GetOrganizationUsageSummary,
+} from "@/rapida/clients/product-usage";
 
 export {
   EndpointService,
@@ -361,7 +373,12 @@ export {
   GetOrganizationResponse,
   CreateOrganizationResponse,
   UpdateOrganizationResponse,
-  UpdateBillingInformationRequest,
+  ListOrganizationsRequest,
+  ListOrganizationsResponse,
+  OrganizationSummary,
+  ListOrganizationAuditEventsRequest,
+  ListOrganizationAuditEventsResponse,
+  OrganizationAuditEvent,
   Project,
   CreateProjectRequest,
   CreateProjectResponse,
@@ -673,6 +690,8 @@ export {
 export {
   BillingService,
   BillingServiceClient,
+  ProductUsageService,
+  ProductUsageServiceClient,
 } from "@/rapida/clients/protos/billing-api_pb_service";
 export {
   DashboardService,
@@ -703,15 +722,47 @@ export {
   DashboardRecentFailure,
 } from "@/rapida/clients/protos/dashboard-api_pb";
 export {
+  Money,
   BillingPlanQuota,
   BillingPlan,
+  BillingAddon,
+  BillingSubscriptionAddon,
+  PendingPlanChange,
   BillingSubscription,
   GetAllPlansRequest,
   GetAllPlansResponse,
+  GetAllAddonsRequest,
+  GetAllAddonsResponse,
   GetSubscriptionRequest,
   GetSubscriptionResponse,
-  UpdateSubscriptionRequest,
-  UpdateSubscriptionResponse,
+  GetBillingOverviewRequest,
+  GetBillingOverviewResponse,
+  BillingOverview,
+  PaymentMethodSummary,
+  BillingDetails,
+  PostalAddress,
+  TaxIdSummary,
+  UpcomingInvoice,
+  InvoiceLine,
+  OutstandingTotal,
+  BillingOperationSummary,
+  ListInvoicesRequest,
+  ListInvoicesResponse,
+  Invoice,
+  CreateCheckoutSessionRequest,
+  CreateCheckoutSessionResponse,
+  CheckoutSession,
+  CreateBillingManagementSessionRequest,
+  CreateBillingManagementSessionResponse,
+  ProductUsage,
+  CreateProductUsageRequest,
+  GetProductUsageResponse,
+  GetProductUsagesRequest,
+  GetOrganizationUsagesRequest,
+  GetUsagesResponse,
+  GetOrganizationUsageSummaryRequest,
+  GetOrganizationUsageSummaryResponse,
+  UsageTotal,
 } from "@/rapida/clients/protos/billing-api_pb";
 
 // component export

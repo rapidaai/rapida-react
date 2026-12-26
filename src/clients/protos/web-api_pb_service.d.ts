@@ -2,7 +2,6 @@
 // file: web-api.proto
 
 import * as web_api_pb from "./web-api_pb";
-import * as common_pb from "./common_pb";
 import {grpc} from "@improbable-eng/grpc-web";
 
 type AuthenticationServiceAuthenticate = {
@@ -166,15 +165,6 @@ type OrganizationServiceUpdateOrganization = {
   readonly responseType: typeof web_api_pb.UpdateOrganizationResponse;
 };
 
-type OrganizationServiceUpdateBillingInformation = {
-  readonly methodName: string;
-  readonly service: typeof OrganizationService;
-  readonly requestStream: false;
-  readonly responseStream: false;
-  readonly requestType: typeof web_api_pb.UpdateBillingInformationRequest;
-  readonly responseType: typeof common_pb.BaseResponse;
-};
-
 type OrganizationServiceInviteUserToOrganization = {
   readonly methodName: string;
   readonly service: typeof OrganizationService;
@@ -202,15 +192,34 @@ type OrganizationServiceDeleteUserFromOrganization = {
   readonly responseType: typeof web_api_pb.DeleteUserFromOrganizationResponse;
 };
 
+type OrganizationServiceListOrganizations = {
+  readonly methodName: string;
+  readonly service: typeof OrganizationService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof web_api_pb.ListOrganizationsRequest;
+  readonly responseType: typeof web_api_pb.ListOrganizationsResponse;
+};
+
+type OrganizationServiceListOrganizationAuditEvents = {
+  readonly methodName: string;
+  readonly service: typeof OrganizationService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof web_api_pb.ListOrganizationAuditEventsRequest;
+  readonly responseType: typeof web_api_pb.ListOrganizationAuditEventsResponse;
+};
+
 export class OrganizationService {
   static readonly serviceName: string;
   static readonly CreateOrganization: OrganizationServiceCreateOrganization;
   static readonly GetOrganization: OrganizationServiceGetOrganization;
   static readonly UpdateOrganization: OrganizationServiceUpdateOrganization;
-  static readonly UpdateBillingInformation: OrganizationServiceUpdateBillingInformation;
   static readonly InviteUserToOrganization: OrganizationServiceInviteUserToOrganization;
   static readonly UpdateUserOrganizationRole: OrganizationServiceUpdateUserOrganizationRole;
   static readonly DeleteUserFromOrganization: OrganizationServiceDeleteUserFromOrganization;
+  static readonly ListOrganizations: OrganizationServiceListOrganizations;
+  static readonly ListOrganizationAuditEvents: OrganizationServiceListOrganizationAuditEvents;
 }
 
 type ProjectServiceCreateProject = {
@@ -499,15 +508,6 @@ export class OrganizationServiceClient {
     requestMessage: web_api_pb.UpdateOrganizationRequest,
     callback: (error: ServiceError|null, responseMessage: web_api_pb.UpdateOrganizationResponse|null) => void
   ): UnaryResponse;
-  updateBillingInformation(
-    requestMessage: web_api_pb.UpdateBillingInformationRequest,
-    metadata: grpc.Metadata,
-    callback: (error: ServiceError|null, responseMessage: common_pb.BaseResponse|null) => void
-  ): UnaryResponse;
-  updateBillingInformation(
-    requestMessage: web_api_pb.UpdateBillingInformationRequest,
-    callback: (error: ServiceError|null, responseMessage: common_pb.BaseResponse|null) => void
-  ): UnaryResponse;
   inviteUserToOrganization(
     requestMessage: web_api_pb.InviteUserToOrganizationRequest,
     metadata: grpc.Metadata,
@@ -534,6 +534,24 @@ export class OrganizationServiceClient {
   deleteUserFromOrganization(
     requestMessage: web_api_pb.DeleteUserFromOrganizationRequest,
     callback: (error: ServiceError|null, responseMessage: web_api_pb.DeleteUserFromOrganizationResponse|null) => void
+  ): UnaryResponse;
+  listOrganizations(
+    requestMessage: web_api_pb.ListOrganizationsRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: web_api_pb.ListOrganizationsResponse|null) => void
+  ): UnaryResponse;
+  listOrganizations(
+    requestMessage: web_api_pb.ListOrganizationsRequest,
+    callback: (error: ServiceError|null, responseMessage: web_api_pb.ListOrganizationsResponse|null) => void
+  ): UnaryResponse;
+  listOrganizationAuditEvents(
+    requestMessage: web_api_pb.ListOrganizationAuditEventsRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: web_api_pb.ListOrganizationAuditEventsResponse|null) => void
+  ): UnaryResponse;
+  listOrganizationAuditEvents(
+    requestMessage: web_api_pb.ListOrganizationAuditEventsRequest,
+    callback: (error: ServiceError|null, responseMessage: web_api_pb.ListOrganizationAuditEventsResponse|null) => void
   ): UnaryResponse;
 }
 

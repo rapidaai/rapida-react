@@ -62,7 +62,7 @@ import {
 } from "@/rapida/utils/rapida_header";
 import { NotificationServiceClient } from "@/rapida/clients/protos/notification-api_pb_service";
 import { WebRTCClient } from "@/rapida/clients/protos/webrtc_pb_service";
-import { BillingServiceClient } from "@/rapida/clients/protos/billing-api_pb_service";
+import { BillingServiceClient, ProductUsageServiceClient } from "@/rapida/clients/protos/billing-api_pb_service";
 import { DashboardServiceClient } from "@/rapida/clients/protos/dashboard-api_pb_service";
 import { AccessManagementServiceClient } from "@/rapida/clients/protos/access-management-api_pb_service";
 
@@ -320,6 +320,10 @@ export class ConnectionConfig {
 
   get billingClient(): BillingServiceClient {
     return new BillingServiceClient(this.endpoint.web, this.getClientOptions());
+  }
+
+  get productUsageClient(): ProductUsageServiceClient {
+    return new ProductUsageServiceClient(this.endpoint.web, this.getClientOptions());
   }
 
   get connectClient(): ConnectServiceClient {

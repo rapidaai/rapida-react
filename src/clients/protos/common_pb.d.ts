@@ -447,6 +447,12 @@ export class Organization extends jspb.Message {
   getSize(): string;
   setSize(value: string): void;
 
+  getContactname(): string;
+  setContactname(value: string): void;
+
+  getContactphone(): string;
+  setContactphone(value: string): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): Organization.AsObject;
   static toObject(includeInstance: boolean, msg: Organization): Organization.AsObject;
@@ -465,6 +471,8 @@ export namespace Organization {
     industry: string,
     contact: string,
     size: string,
+    contactname: string,
+    contactphone: string,
   }
 }
 

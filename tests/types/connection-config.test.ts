@@ -1,6 +1,18 @@
 import { ConnectionConfig } from '@/rapida/types/connection-config';
 
 describe('ConnectionConfig', () => {
+  it('creates the usage client with the configured web endpoint and options', () => {
+    const connection = new ConnectionConfig({ web: 'https://web.example.com' }, true);
+    const client = connection.productUsageClient;
+
+    expect(client).toMatchObject({
+      serviceHost: 'https://web.example.com',
+      options: { debug: true },
+    });
+    expect(client.getProductUsages).toEqual(expect.any(Function));
+    expect(client.getOrganizationUsageSummary).toEqual(expect.any(Function));
+  });
+
   it('adds the selected organization to debugger authentication', () => {
     expect(
       ConnectionConfig.WithDebugger({
