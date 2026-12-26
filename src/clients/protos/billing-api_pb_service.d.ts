@@ -13,6 +13,15 @@ type BillingServiceGetAllPlans = {
   readonly responseType: typeof billing_api_pb.GetAllPlansResponse;
 };
 
+type BillingServiceGetAllAddons = {
+  readonly methodName: string;
+  readonly service: typeof BillingService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof billing_api_pb.GetAllAddonsRequest;
+  readonly responseType: typeof billing_api_pb.GetAllAddonsResponse;
+};
+
 type BillingServiceGetSubscription = {
   readonly methodName: string;
   readonly service: typeof BillingService;
@@ -22,20 +31,51 @@ type BillingServiceGetSubscription = {
   readonly responseType: typeof billing_api_pb.GetSubscriptionResponse;
 };
 
-type BillingServiceUpdateSubscription = {
+type BillingServiceGetBillingOverview = {
   readonly methodName: string;
   readonly service: typeof BillingService;
   readonly requestStream: false;
   readonly responseStream: false;
-  readonly requestType: typeof billing_api_pb.UpdateSubscriptionRequest;
-  readonly responseType: typeof billing_api_pb.UpdateSubscriptionResponse;
+  readonly requestType: typeof billing_api_pb.GetBillingOverviewRequest;
+  readonly responseType: typeof billing_api_pb.GetBillingOverviewResponse;
+};
+
+type BillingServiceListInvoices = {
+  readonly methodName: string;
+  readonly service: typeof BillingService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof billing_api_pb.ListInvoicesRequest;
+  readonly responseType: typeof billing_api_pb.ListInvoicesResponse;
+};
+
+type BillingServiceCreateCheckoutSession = {
+  readonly methodName: string;
+  readonly service: typeof BillingService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof billing_api_pb.CreateCheckoutSessionRequest;
+  readonly responseType: typeof billing_api_pb.CreateCheckoutSessionResponse;
+};
+
+type BillingServiceCreateBillingManagementSession = {
+  readonly methodName: string;
+  readonly service: typeof BillingService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof billing_api_pb.CreateBillingManagementSessionRequest;
+  readonly responseType: typeof billing_api_pb.CreateBillingManagementSessionResponse;
 };
 
 export class BillingService {
   static readonly serviceName: string;
   static readonly GetAllPlans: BillingServiceGetAllPlans;
+  static readonly GetAllAddons: BillingServiceGetAllAddons;
   static readonly GetSubscription: BillingServiceGetSubscription;
-  static readonly UpdateSubscription: BillingServiceUpdateSubscription;
+  static readonly GetBillingOverview: BillingServiceGetBillingOverview;
+  static readonly ListInvoices: BillingServiceListInvoices;
+  static readonly CreateCheckoutSession: BillingServiceCreateCheckoutSession;
+  static readonly CreateBillingManagementSession: BillingServiceCreateBillingManagementSession;
 }
 
 type ProductUsageServiceCreateProductUsage = {
@@ -65,11 +105,21 @@ type ProductUsageServiceGetOrganizationUsages = {
   readonly responseType: typeof billing_api_pb.GetUsagesResponse;
 };
 
+type ProductUsageServiceGetOrganizationUsageSummary = {
+  readonly methodName: string;
+  readonly service: typeof ProductUsageService;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof billing_api_pb.GetOrganizationUsageSummaryRequest;
+  readonly responseType: typeof billing_api_pb.GetOrganizationUsageSummaryResponse;
+};
+
 export class ProductUsageService {
   static readonly serviceName: string;
   static readonly CreateProductUsage: ProductUsageServiceCreateProductUsage;
   static readonly GetProductUsages: ProductUsageServiceGetProductUsages;
   static readonly GetOrganizationUsages: ProductUsageServiceGetOrganizationUsages;
+  static readonly GetOrganizationUsageSummary: ProductUsageServiceGetOrganizationUsageSummary;
 }
 
 export type ServiceError = { message: string, code: number; metadata: grpc.Metadata }
@@ -113,6 +163,15 @@ export class BillingServiceClient {
     requestMessage: billing_api_pb.GetAllPlansRequest,
     callback: (error: ServiceError|null, responseMessage: billing_api_pb.GetAllPlansResponse|null) => void
   ): UnaryResponse;
+  getAllAddons(
+    requestMessage: billing_api_pb.GetAllAddonsRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: billing_api_pb.GetAllAddonsResponse|null) => void
+  ): UnaryResponse;
+  getAllAddons(
+    requestMessage: billing_api_pb.GetAllAddonsRequest,
+    callback: (error: ServiceError|null, responseMessage: billing_api_pb.GetAllAddonsResponse|null) => void
+  ): UnaryResponse;
   getSubscription(
     requestMessage: billing_api_pb.GetSubscriptionRequest,
     metadata: grpc.Metadata,
@@ -122,14 +181,41 @@ export class BillingServiceClient {
     requestMessage: billing_api_pb.GetSubscriptionRequest,
     callback: (error: ServiceError|null, responseMessage: billing_api_pb.GetSubscriptionResponse|null) => void
   ): UnaryResponse;
-  updateSubscription(
-    requestMessage: billing_api_pb.UpdateSubscriptionRequest,
+  getBillingOverview(
+    requestMessage: billing_api_pb.GetBillingOverviewRequest,
     metadata: grpc.Metadata,
-    callback: (error: ServiceError|null, responseMessage: billing_api_pb.UpdateSubscriptionResponse|null) => void
+    callback: (error: ServiceError|null, responseMessage: billing_api_pb.GetBillingOverviewResponse|null) => void
   ): UnaryResponse;
-  updateSubscription(
-    requestMessage: billing_api_pb.UpdateSubscriptionRequest,
-    callback: (error: ServiceError|null, responseMessage: billing_api_pb.UpdateSubscriptionResponse|null) => void
+  getBillingOverview(
+    requestMessage: billing_api_pb.GetBillingOverviewRequest,
+    callback: (error: ServiceError|null, responseMessage: billing_api_pb.GetBillingOverviewResponse|null) => void
+  ): UnaryResponse;
+  listInvoices(
+    requestMessage: billing_api_pb.ListInvoicesRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: billing_api_pb.ListInvoicesResponse|null) => void
+  ): UnaryResponse;
+  listInvoices(
+    requestMessage: billing_api_pb.ListInvoicesRequest,
+    callback: (error: ServiceError|null, responseMessage: billing_api_pb.ListInvoicesResponse|null) => void
+  ): UnaryResponse;
+  createCheckoutSession(
+    requestMessage: billing_api_pb.CreateCheckoutSessionRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: billing_api_pb.CreateCheckoutSessionResponse|null) => void
+  ): UnaryResponse;
+  createCheckoutSession(
+    requestMessage: billing_api_pb.CreateCheckoutSessionRequest,
+    callback: (error: ServiceError|null, responseMessage: billing_api_pb.CreateCheckoutSessionResponse|null) => void
+  ): UnaryResponse;
+  createBillingManagementSession(
+    requestMessage: billing_api_pb.CreateBillingManagementSessionRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: billing_api_pb.CreateBillingManagementSessionResponse|null) => void
+  ): UnaryResponse;
+  createBillingManagementSession(
+    requestMessage: billing_api_pb.CreateBillingManagementSessionRequest,
+    callback: (error: ServiceError|null, responseMessage: billing_api_pb.CreateBillingManagementSessionResponse|null) => void
   ): UnaryResponse;
 }
 
@@ -163,6 +249,15 @@ export class ProductUsageServiceClient {
   getOrganizationUsages(
     requestMessage: billing_api_pb.GetOrganizationUsagesRequest,
     callback: (error: ServiceError|null, responseMessage: billing_api_pb.GetUsagesResponse|null) => void
+  ): UnaryResponse;
+  getOrganizationUsageSummary(
+    requestMessage: billing_api_pb.GetOrganizationUsageSummaryRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: billing_api_pb.GetOrganizationUsageSummaryResponse|null) => void
+  ): UnaryResponse;
+  getOrganizationUsageSummary(
+    requestMessage: billing_api_pb.GetOrganizationUsageSummaryRequest,
+    callback: (error: ServiceError|null, responseMessage: billing_api_pb.GetOrganizationUsageSummaryResponse|null) => void
   ): UnaryResponse;
 }
 

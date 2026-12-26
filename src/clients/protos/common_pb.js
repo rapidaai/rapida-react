@@ -3799,7 +3799,9 @@ proto.Organization.toObject = function(includeInstance, msg) {
     description: jspb.Message.getFieldWithDefault(msg, 3, ""),
     industry: jspb.Message.getFieldWithDefault(msg, 4, ""),
     contact: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    size: jspb.Message.getFieldWithDefault(msg, 6, "")
+    size: jspb.Message.getFieldWithDefault(msg, 6, ""),
+    contactname: jspb.Message.getFieldWithDefault(msg, 7, ""),
+    contactphone: jspb.Message.getFieldWithDefault(msg, 8, "")
   };
 
   if (includeInstance) {
@@ -3859,6 +3861,14 @@ proto.Organization.deserializeBinaryFromReader = function(msg, reader) {
     case 6:
       var value = /** @type {string} */ (reader.readString());
       msg.setSize(value);
+      break;
+    case 7:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setContactname(value);
+      break;
+    case 8:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setContactphone(value);
       break;
     default:
       reader.skipField();
@@ -3928,6 +3938,20 @@ proto.Organization.serializeBinaryToWriter = function(message, writer) {
   if (f.length > 0) {
     writer.writeString(
       6,
+      f
+    );
+  }
+  f = message.getContactname();
+  if (f.length > 0) {
+    writer.writeString(
+      7,
+      f
+    );
+  }
+  f = message.getContactphone();
+  if (f.length > 0) {
+    writer.writeString(
+      8,
       f
     );
   }
@@ -4039,6 +4063,42 @@ proto.Organization.prototype.getSize = function() {
  */
 proto.Organization.prototype.setSize = function(value) {
   return jspb.Message.setProto3StringField(this, 6, value);
+};
+
+
+/**
+ * optional string contactName = 7;
+ * @return {string}
+ */
+proto.Organization.prototype.getContactname = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 7, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.Organization} returns this
+ */
+proto.Organization.prototype.setContactname = function(value) {
+  return jspb.Message.setProto3StringField(this, 7, value);
+};
+
+
+/**
+ * optional string contactPhone = 8;
+ * @return {string}
+ */
+proto.Organization.prototype.getContactphone = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 8, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.Organization} returns this
+ */
+proto.Organization.prototype.setContactphone = function(value) {
+  return jspb.Message.setProto3StringField(this, 8, value);
 };
 
 

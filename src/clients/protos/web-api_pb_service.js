@@ -2,7 +2,6 @@
 // file: web-api.proto
 
 var web_api_pb = require("./web-api_pb");
-var common_pb = require("./common_pb");
 var grpc = require("@improbable-eng/grpc-web").grpc;
 
 var AuthenticationService = (function () {
@@ -573,15 +572,6 @@ OrganizationService.UpdateOrganization = {
   responseType: web_api_pb.UpdateOrganizationResponse
 };
 
-OrganizationService.UpdateBillingInformation = {
-  methodName: "UpdateBillingInformation",
-  service: OrganizationService,
-  requestStream: false,
-  responseStream: false,
-  requestType: web_api_pb.UpdateBillingInformationRequest,
-  responseType: common_pb.BaseResponse
-};
-
 OrganizationService.InviteUserToOrganization = {
   methodName: "InviteUserToOrganization",
   service: OrganizationService,
@@ -607,6 +597,24 @@ OrganizationService.DeleteUserFromOrganization = {
   responseStream: false,
   requestType: web_api_pb.DeleteUserFromOrganizationRequest,
   responseType: web_api_pb.DeleteUserFromOrganizationResponse
+};
+
+OrganizationService.ListOrganizations = {
+  methodName: "ListOrganizations",
+  service: OrganizationService,
+  requestStream: false,
+  responseStream: false,
+  requestType: web_api_pb.ListOrganizationsRequest,
+  responseType: web_api_pb.ListOrganizationsResponse
+};
+
+OrganizationService.ListOrganizationAuditEvents = {
+  methodName: "ListOrganizationAuditEvents",
+  service: OrganizationService,
+  requestStream: false,
+  responseStream: false,
+  requestType: web_api_pb.ListOrganizationAuditEventsRequest,
+  responseType: web_api_pb.ListOrganizationAuditEventsResponse
 };
 
 exports.OrganizationService = OrganizationService;
@@ -709,37 +717,6 @@ OrganizationServiceClient.prototype.updateOrganization = function updateOrganiza
   };
 };
 
-OrganizationServiceClient.prototype.updateBillingInformation = function updateBillingInformation(requestMessage, metadata, callback) {
-  if (arguments.length === 2) {
-    callback = arguments[1];
-  }
-  var client = grpc.unary(OrganizationService.UpdateBillingInformation, {
-    request: requestMessage,
-    host: this.serviceHost,
-    metadata: metadata,
-    transport: this.options.transport,
-    debug: this.options.debug,
-    onEnd: function (response) {
-      if (callback) {
-        if (response.status !== grpc.Code.OK) {
-          var err = new Error(response.statusMessage);
-          err.code = response.status;
-          err.metadata = response.trailers;
-          callback(err, null);
-        } else {
-          callback(null, response.message);
-        }
-      }
-    }
-  });
-  return {
-    cancel: function () {
-      callback = null;
-      client.close();
-    }
-  };
-};
-
 OrganizationServiceClient.prototype.inviteUserToOrganization = function inviteUserToOrganization(requestMessage, metadata, callback) {
   if (arguments.length === 2) {
     callback = arguments[1];
@@ -807,6 +784,68 @@ OrganizationServiceClient.prototype.deleteUserFromOrganization = function delete
     callback = arguments[1];
   }
   var client = grpc.unary(OrganizationService.DeleteUserFromOrganization, {
+    request: requestMessage,
+    host: this.serviceHost,
+    metadata: metadata,
+    transport: this.options.transport,
+    debug: this.options.debug,
+    onEnd: function (response) {
+      if (callback) {
+        if (response.status !== grpc.Code.OK) {
+          var err = new Error(response.statusMessage);
+          err.code = response.status;
+          err.metadata = response.trailers;
+          callback(err, null);
+        } else {
+          callback(null, response.message);
+        }
+      }
+    }
+  });
+  return {
+    cancel: function () {
+      callback = null;
+      client.close();
+    }
+  };
+};
+
+OrganizationServiceClient.prototype.listOrganizations = function listOrganizations(requestMessage, metadata, callback) {
+  if (arguments.length === 2) {
+    callback = arguments[1];
+  }
+  var client = grpc.unary(OrganizationService.ListOrganizations, {
+    request: requestMessage,
+    host: this.serviceHost,
+    metadata: metadata,
+    transport: this.options.transport,
+    debug: this.options.debug,
+    onEnd: function (response) {
+      if (callback) {
+        if (response.status !== grpc.Code.OK) {
+          var err = new Error(response.statusMessage);
+          err.code = response.status;
+          err.metadata = response.trailers;
+          callback(err, null);
+        } else {
+          callback(null, response.message);
+        }
+      }
+    }
+  });
+  return {
+    cancel: function () {
+      callback = null;
+      client.close();
+    }
+  };
+};
+
+OrganizationServiceClient.prototype.listOrganizationAuditEvents = function listOrganizationAuditEvents(requestMessage, metadata, callback) {
+  if (arguments.length === 2) {
+    callback = arguments[1];
+  }
+  var client = grpc.unary(OrganizationService.ListOrganizationAuditEvents, {
     request: requestMessage,
     host: this.serviceHost,
     metadata: metadata,

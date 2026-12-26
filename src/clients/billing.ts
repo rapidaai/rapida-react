@@ -3,8 +3,16 @@ import {
   GetAllPlansResponse,
   GetSubscriptionRequest,
   GetSubscriptionResponse,
-  UpdateSubscriptionRequest,
-  UpdateSubscriptionResponse,
+  GetAllAddonsRequest,
+  GetAllAddonsResponse,
+  GetBillingOverviewRequest,
+  GetBillingOverviewResponse,
+  ListInvoicesRequest,
+  ListInvoicesResponse,
+  CreateCheckoutSessionRequest,
+  CreateCheckoutSessionResponse,
+  CreateBillingManagementSessionRequest,
+  CreateBillingManagementSessionResponse,
 } from "./protos/billing-api_pb";
 import {
   UserAuthInfo,
@@ -46,20 +54,87 @@ export function GetSubscription(
   );
 }
 
-export function UpdateSubscription(
+export function GetAllAddons(
   connectionConfig: ConnectionConfig,
-  planSlug: string,
-  authHeader: ClientAuthInfo | UserAuthInfo,
-  cb: (
-    err: ServiceError | null,
-    response: UpdateSubscriptionResponse | null
-  ) => void
-) {
-  const requestObject = new UpdateSubscriptionRequest();
-  requestObject.setPlanslug(planSlug);
-  return connectionConfig.billingClient.updateSubscription(
-    requestObject,
-    WithAuthContext(authHeader),
-    cb
-  );
+  request: GetAllAddonsRequest,
+  authHeader?: UserAuthInfo
+): Promise<GetAllAddonsResponse> {
+  return new Promise((resolve, reject) => {
+    connectionConfig.billingClient.getAllAddons(
+      request,
+      WithAuthContext(connectionConfig.auth || authHeader),
+      (error: ServiceError | null, response: GetAllAddonsResponse | null) => {
+        if (error) reject(error);
+        else resolve(response!);
+      }
+    );
+  });
+}
+
+export function GetBillingOverview(
+  connectionConfig: ConnectionConfig,
+  request: GetBillingOverviewRequest,
+  authHeader?: UserAuthInfo
+): Promise<GetBillingOverviewResponse> {
+  return new Promise((resolve, reject) => {
+    connectionConfig.billingClient.getBillingOverview(
+      request,
+      WithAuthContext(connectionConfig.auth || authHeader),
+      (error: ServiceError | null, response: GetBillingOverviewResponse | null) => {
+        if (error) reject(error);
+        else resolve(response!);
+      }
+    );
+  });
+}
+
+export function ListInvoices(
+  connectionConfig: ConnectionConfig,
+  request: ListInvoicesRequest,
+  authHeader?: UserAuthInfo
+): Promise<ListInvoicesResponse> {
+  return new Promise((resolve, reject) => {
+    connectionConfig.billingClient.listInvoices(
+      request,
+      WithAuthContext(connectionConfig.auth || authHeader),
+      (error: ServiceError | null, response: ListInvoicesResponse | null) => {
+        if (error) reject(error);
+        else resolve(response!);
+      }
+    );
+  });
+}
+
+export function CreateCheckoutSession(
+  connectionConfig: ConnectionConfig,
+  request: CreateCheckoutSessionRequest,
+  authHeader?: UserAuthInfo
+): Promise<CreateCheckoutSessionResponse> {
+  return new Promise((resolve, reject) => {
+    connectionConfig.billingClient.createCheckoutSession(
+      request,
+      WithAuthContext(connectionConfig.auth || authHeader),
+      (error: ServiceError | null, response: CreateCheckoutSessionResponse | null) => {
+        if (error) reject(error);
+        else resolve(response!);
+      }
+    );
+  });
+}
+
+export function CreateBillingManagementSession(
+  connectionConfig: ConnectionConfig,
+  request: CreateBillingManagementSessionRequest,
+  authHeader?: UserAuthInfo
+): Promise<CreateBillingManagementSessionResponse> {
+  return new Promise((resolve, reject) => {
+    connectionConfig.billingClient.createBillingManagementSession(
+      request,
+      WithAuthContext(connectionConfig.auth || authHeader),
+      (error: ServiceError | null, response: CreateBillingManagementSessionResponse | null) => {
+        if (error) reject(error);
+        else resolve(response!);
+      }
+    );
+  });
 }

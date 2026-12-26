@@ -21,7 +21,7 @@
  *
  *  Author: Prashant <prashant@rapida.ai>
  *
- *  This module provides a function for creating a lead via the LeadService.
+ *  Organization management client functions.
  */
 import {
   CreateOrganizationRequest,
@@ -36,6 +36,10 @@ import {
   UpdateUserOrganizationRoleResponse,
   DeleteUserFromOrganizationRequest,
   DeleteUserFromOrganizationResponse,
+  ListOrganizationsRequest,
+  ListOrganizationsResponse,
+  ListOrganizationAuditEventsRequest,
+  ListOrganizationAuditEventsResponse,
 } from "./protos/web-api_pb";
 import {
   UserAuthInfo,
@@ -49,7 +53,7 @@ import { ConnectionConfig } from "@/rapida/types/connection-config";
  * Create a new organization.
  *
  * @param name - The name of the organization.
- * @param size - The size of the organization.
+ * @param size - The organization type: agency, in-house, or enterprise.
  * @param industry - The industry the organization operates in.
  * @param authHeader - Authentication headers for the request.
  * @param cb - Callback function to handle the response.
@@ -64,12 +68,24 @@ export function CreateOrganization(
   cb: (
     err: ServiceError | null,
     response: CreateOrganizationResponse | null
-  ) => void
+  ) => void,
+  organizationContact?: string,
+  organizationContactName?: string,
+  organizationContactPhone?: string
 ) {
   const requestObject = new CreateOrganizationRequest();
   requestObject.setOrganizationname(name);
   requestObject.setOrganizationsize(size);
   requestObject.setOrganizationindustry(industry);
+  if (organizationContact !== undefined) {
+    requestObject.setOrganizationcontact(organizationContact);
+  }
+  if (organizationContactName !== undefined) {
+    requestObject.setOrganizationcontactname(organizationContactName);
+  }
+  if (organizationContactPhone !== undefined) {
+    requestObject.setOrganizationcontactphone(organizationContactPhone);
+  }
 
   return connectionConfig.organizationClient.createOrganization(
     requestObject,
@@ -85,7 +101,7 @@ export function CreateOrganization(
  * @param authHeader - Authentication headers for the request.
  * @param organizationName - Optional new name for the organization.
  * @param organizationIndustry - Optional new industry for the organization.
- * @param organizationContact - Optional new contact for the organization.
+ * @param organizationContact - Optional contact email for the organization.
  * @param cb - Callback function to handle the response.
  * @returns UnaryResponse - The gRPC response object.
  */
@@ -99,19 +115,31 @@ export function UpdateOrganization(
   ) => void,
   organizationName?: string,
   organizationIndustry?: string,
-  organizationContact?: string
+  organizationContact?: string,
+  organizationSize?: string,
+  organizationContactName?: string,
+  organizationContactPhone?: string
 ) {
   const requestObject = new UpdateOrganizationRequest();
   requestObject.setOrganizationid(organizationId);
 
-  if (organizationName) {
+  if (organizationName !== undefined) {
     requestObject.setOrganizationname(organizationName);
   }
-  if (organizationIndustry) {
+  if (organizationIndustry !== undefined) {
     requestObject.setOrganizationindustry(organizationIndustry);
   }
-  if (organizationContact) {
+  if (organizationContact !== undefined) {
     requestObject.setOrganizationcontact(organizationContact);
+  }
+  if (organizationSize !== undefined) {
+    requestObject.setOrganizationsize(organizationSize);
+  }
+  if (organizationContactName !== undefined) {
+    requestObject.setOrganizationcontactname(organizationContactName);
+  }
+  if (organizationContactPhone !== undefined) {
+    requestObject.setOrganizationcontactphone(organizationContactPhone);
   }
 
   return connectionConfig.organizationClient.updateOrganization(
@@ -159,6 +187,40 @@ export function InviteUserToOrganization(
         response: InviteUserToOrganizationResponse | null
       ) => {
         if (err) reject(err);
+        else resolve(response!);
+      }
+    );
+  });
+}
+
+export function ListOrganizations(
+  connectionConfig: ConnectionConfig,
+  request: ListOrganizationsRequest,
+  authHeader?: UserAuthInfo
+): Promise<ListOrganizationsResponse> {
+  return new Promise((resolve, reject) => {
+    connectionConfig.organizationClient.listOrganizations(
+      request,
+      WithAuthContext(connectionConfig.auth || authHeader),
+      (error: ServiceError | null, response: ListOrganizationsResponse | null) => {
+        if (error) reject(error);
+        else resolve(response!);
+      }
+    );
+  });
+}
+
+export function ListOrganizationAuditEvents(
+  connectionConfig: ConnectionConfig,
+  request: ListOrganizationAuditEventsRequest,
+  authHeader?: UserAuthInfo
+): Promise<ListOrganizationAuditEventsResponse> {
+  return new Promise((resolve, reject) => {
+    connectionConfig.organizationClient.listOrganizationAuditEvents(
+      request,
+      WithAuthContext(connectionConfig.auth || authHeader),
+      (error: ServiceError | null, response: ListOrganizationAuditEventsResponse | null) => {
+        if (error) reject(error);
         else resolve(response!);
       }
     );
